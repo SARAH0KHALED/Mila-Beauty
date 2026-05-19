@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mila Beauty</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: 30px;
+      border: 1.5px solid #21473b;
+      background: transparent;
+      color: #21473b;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #21473b;
+      color: white;
+    }
+    .product-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #21473b;
+      margin-bottom: 15px;
+    }
+    .products-loading {
+      text-align: center;
+      padding: 60px;
+      color: #888;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-circle bg1"></div>
+  <div class="bg-circle bg2"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo-area">
+      <img src="images/logo.jpg" alt="logo">
+      <h1>Mila Beauty</h1>
+    </div>
+    <div class="nav-links">
+      <a href="#">الرئيسية</a>
+      <a href="#products">المنتجات</a>
+      <a href="#about">عن البراند</a>
+      <a href="#contact">تواصل</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="tag">Luxury Beauty</span>
+      <h2>Mila Beauty</h2>
+      <p>اكتشفي منتجات عناية مختارة بعناية تمنح شعرك النعومة والإشراقة اللي تستاهلينها</p>
+      <div class="hero-buttons">
+        <a href="#products" class="main-btn">تصفح المنتجات</a>
+        <a href="#about" class="sec-btn">اعرفي أكثر</a>
+      </div>
+    </div>
+    <div class="hero-image-card">
+      <div class="glass-card">
+        <img src="images/a.jpg" alt="logo">
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature-card">
+      <h3>Natural</h3>
+      <p>ألوان هادئة وهوية أنثوية راقية.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Pure Shine</h3>
+      <p>تصميم عصري يناسب أسلوب الحياة</p>
+    </div>
+    <div class="feature-card">
+      <h3>Silk Touch</h3>
+      <p>منتجات بعناية خاصة لنتيجة دائمة</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-title">
+      <span>Our Collection</span>
+      <h2>المنتجات</h2>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('الكل', this)">الكل</button>
+      <button class="filter-btn" onclick="filterProducts('زيت للشعر', this)">زيت للشعر</button>
+      <button class="filter-btn" onclick="filterProducts('كريم للشعر', this)">كريم للشعر</button>
+      <button class="filter-btn" onclick="filterProducts('عروض', this)">عروض</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <div class="products-loading">جاري تحميل المنتجات...</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-image">
+      <div class="about-box">
+        <img src="images/logo.jpg" alt="logo">
+      </div>
+    </div>
+    <div class="about-text">
+      <span>About Mila</span>
+      <h2>هوية مستوحاة من البساطة والجمال الطبيعي</h2>
+      <p>Mila Beauty ليست مجرد منتجات، بل تجربة متكاملة تهتم بالتفاصيل الهادئة والتصميم الراقي لتمنحك شعور بالفخامة والراحة.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-card">
+      <h2>تواصلي معنا</h2>
+      <p>للطلبات والاستفسارات تواصلي معنا مباشرة عبر الواتساب.</p>
+      <a target="_blank" href="https://wa.me/966560083634">واتساب</a>
+    </div>
+  </section>
+
+  <!-- FIREBASE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCv0ZK0dmujycPXXslNkfFvzL2i4VWHhkc",
+      authDomain: "mila-beauty.firebaseapp.com",
+      projectId: "mila-beauty",
+      storageBucket: "mila-beauty.firebasestorage.app",
+      messagingSenderId: "723392210788",
+      appId: "1:723392210788:web:f9b5ad775904711c3cbc71"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let allProducts = [];
+
+    async function loadProducts() {
+      const grid = document.getElementById('productGrid');
+      try {
+        const snap = await getDocs(collection(db, 'products'));
+        allProducts = [];
+        snap.forEach(d => allProducts.push({ id: d.id, ...d.data() }));
+        renderProducts(allProducts);
+      } catch(e) {
+        grid.innerHTML = '<div class="products-loading">خطأ في تحميل المنتجات</div>';
+      }
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('productGrid');
+      if (products.length === 0) {
+        grid.innerHTML = '<div class="products-loading">لا توجد منتجات في هذه الفئة</div>';
+        return;
+      }
+      grid.innerHTML = products.map(p => `
+        <div class="product-card">
+          <div class="product-overlay"></div>
+          <img src="${p.image || 'images/logo.jpg'}" onerror="this.src='images/logo.jpg'" alt="${p.name}">
+          <div class="product-content">
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="product-price">${p.price} ر.س</div>
+            <a target="_blank" href="https://wa.me/966560083634?text=مرحبا ابي اطلب ${p.name}">
+              اطلب عبر واتساب
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.filterProducts = function(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (category === 'الكل') {
+        renderProducts(allProducts);
+      } else {
+        renderProducts(allProducts.filter(p => p.category === category));
+      }
+    }
+
+    loadProducts();
+  </script>
+
+</body>
+</html>
